@@ -740,6 +740,10 @@ img {
   margin: 0;
 }
 
+#honeypot {
+  display: none;
+}
+
 /* Footer */
 
 .site-footer {
