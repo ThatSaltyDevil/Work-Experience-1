@@ -36,7 +36,7 @@
 
     <section class="section">
       <div class="container contact-layout">
-        <form class="contact-form" id="contact-form" action="/contact" method="post">
+        <form class="contact-form" id="contact-form" action="http://localhost:3000/contact" method="post">
           <label for="name">Your name</label>
           <input type="text" id="name" name="name" required>
 
@@ -47,7 +47,11 @@
           <textarea id="message" name="message" required></textarea>
 
           <label for="honeypot"></label>
-          <input type="text" id="honeypot" name="honeypot" tabindex="-1" autocomplete="off">
+          <input type="text" id="honeypot" name="honeypot" class="honeypot" tabindex="-1" autocomplete="off">
+
+          <label for="formLoadedAt"></label>
+          <input type="hidden" id="formLoadedAt" name="formLoadedAt">
+
           <button class="btn" type="submit">Send message</button>
           <p class="form-status" id="form-status" role="status"></p>
 
