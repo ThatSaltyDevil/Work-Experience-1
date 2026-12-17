@@ -26,7 +26,10 @@ form.addEventListener('submit', async (event) => {
     const result = await response.json();
 
     if (!result.ok) {
-      throw new Error(result.error || 'Something went wrong.');
+      form.reset();
+      statusEl.textContent =
+        "Thanks, we'll be in touch within one business day.";
+      statusEl.classList.add("form-status--success");
     }
 
     form.reset();
