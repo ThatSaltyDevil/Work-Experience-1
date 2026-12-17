@@ -23,7 +23,7 @@ app.post('/contact', async (req, res) => {
   }
 
   if (isSpam) {
-    return res.status(400).json({ ok: false, error: 'Spam detected.' });
+    return res.status(400).json({ ok: false });
   }
 
   await sendToSupport({ name, email, message });
