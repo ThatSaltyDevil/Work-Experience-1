@@ -18,7 +18,7 @@ form.addEventListener('submit', async (event) => {
   console.log(data);
 
   try {
-    const response = await fetch("http://localhost:3000/contact", {
+    const response = await fetch("/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
@@ -28,8 +28,9 @@ form.addEventListener('submit', async (event) => {
     if (!result.ok) {
       form.reset();
       statusEl.textContent =
-        "Thanks, we'll be in touch within one business day.";
-      statusEl.classList.add("form-status--success");
+        error.message ||
+        "Something went wrong. Please email hello@calicomedia.co instead.";
+      statusEl.classList.add("form-status--error");
     }
 
     form.reset();
